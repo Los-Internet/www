@@ -13,22 +13,48 @@
     .topline { justify-content: space-between; margin-bottom: 12px; }
     h1 { margin: 0; font-size: 1.4rem; }
     .tabs { overflow-x: auto; }
-    .tab { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #eef0f7; border-radius: 8px 8px 0 0; cursor: pointer; white-space: nowrap; }
+    .tab {
+      display: flex; align-items: center; gap: 8px; padding: 8px 12px;
+      background: #eef0f7; border-radius: 8px 8px 0 0;
+      cursor: pointer; white-space: nowrap;
+    }
     .tab.active { background: #f3f5fa; }
-    .close-tab { border: 0; background: transparent; color: #202433; cursor: pointer; font-size: 1rem; padding: 0 3px; }
+    .close-tab {
+      border: 0; background: transparent; color: #202433;
+      cursor: pointer; font-size: 1rem; padding: 0 3px;
+    }
     .browserbar { margin-top: 8px; }
-    .browserbar input, input, textarea { padding: 10px; border: 1px solid #cbd2df; border-radius: 8px; font: inherit; }
+    .browserbar input, input, textarea {
+      padding: 10px; border: 1px solid #cbd2df;
+      border-radius: 8px; font: inherit;
+    }
     .browserbar input { flex: 1; min-width: 80px; }
     main { width: min(1100px, 92%); margin: 24px auto; }
     .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    section, .card { padding: 20px; background: white; border: 1px solid #e1e5ee; border-radius: 12px; }
+    section, .card {
+      padding: 20px; background: white;
+      border: 1px solid #e1e5ee; border-radius: 12px;
+    }
     label { display: block; margin: 12px 0 6px; font-weight: 650; }
     input, textarea { width: 100%; }
-    textarea { min-height: 300px; resize: vertical; font-family: ui-monospace, monospace; line-height: 1.55; }
-    button { padding: 9px 13px; border: 0; border-radius: 8px; background: #4758d6; color: white; font: inherit; font-weight: 650; cursor: pointer; }
+    textarea {
+      min-height: 300px; resize: vertical;
+      font-family: ui-monospace, monospace; line-height: 1.55;
+    }
+    button {
+      padding: 9px 13px; border: 0; border-radius: 8px;
+      background: #4758d6; color: white; font: inherit;
+      font-weight: 650; cursor: pointer;
+    }
     button.secondary { background: #e9ecf5; color: #202433; }
-    .preview { min-height: 260px; padding: 20px; border: 1px solid #e1e5ee; border-radius: 10px; overflow-wrap: anywhere; }
-    #directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .preview {
+      min-height: 260px; padding: 20px; border: 1px solid #e1e5ee;
+      border-radius: 10px; overflow-wrap: anywhere;
+    }
+    #directory {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
     .card h3 { margin: 0 0 6px; }
     .muted { color: #667085; }
     .hidden { display: none; }
@@ -36,7 +62,9 @@
     code, pre { background: #f0f2f7; border-radius: 5px; }
     code { padding: 2px 5px; }
     pre { padding: 14px; overflow-x: auto; white-space: pre-wrap; }
-    @media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+    @media (max-width: 700px) {
+      .layout { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -45,7 +73,9 @@
       <h1>🌐 The Internet</h1>
       <span class="muted">Make and explore little websites</span>
     </div>
+
     <div class="tabs" id="tabs"></div>
+
     <div class="browserbar">
       <button class="secondary" id="backButton" title="Back">←</button>
       <button class="secondary" id="forwardButton" title="Forward">→</button>
@@ -60,27 +90,28 @@
       <div class="layout">
         <section>
           <h2>Coding.code — Launch</h2>
-          <p class="muted">Write your page using the mini-language, choose its address, preview it, then launch it.</p>
+          <p class="muted">Write your page, preview it, choose an address, and launch it.</p>
 
           <label for="siteName">Website name</label>
           <input id="siteName" maxlength="50" placeholder="My Cool Site">
 
           <label for="siteAddress">Choose its address</label>
           <input id="siteAddress" maxlength="40" placeholder="my-cool-site.int">
-          <p class="muted">The address must end in <code>.int</code>. Reserved coding platform addresses can’t be used.</p>
+          <p class="muted">The address must end in <code>.int</code>. Coding platform addresses are reserved.</p>
 
           <label for="siteCode">Website code</label>
-          <textarea id="siteCode" spellcheck="false">#.
-Welcome to my site!
+          <textarea id="siteCode" spellcheck="false">#. Welcome to my site!
 #..
 
-#p. This is my first paragraph. #p#
+#var. x 10 #var#
+#var. y 20 #var#
 
-#i. This is italic text. #i#
-#b. This is bold text. #b#
+#p. The answer is #m# x+y #m#. #p#
+
+#p. This paragraph has #i. italic text #i# and #b. bold text #b#. #p#
 
 #.lightblue.#/background
-#. #/text</textarea>
+#.darkblue.#/text</textarea>
 
           <p><a href="coding.code/learn" data-go="coding.code/learn">Open the coding tutorial →</a></p>
           <button id="previewButton">Preview</button>
@@ -103,34 +134,44 @@ Welcome to my site!
 
     <section id="tutorialPage" class="lesson hidden">
       <h2>Coding.code — Learn</h2>
-      <p>Type these special markers into the editor at <code>coding.code/launch</code>. The markers tell the page how to style your text.</p>
+      <p>Type these markers into the editor at <code>coding.code/launch</code>.</p>
 
       <h3>Headings</h3>
       <pre>#. Biggest heading
 #.. Second-biggest heading
 #... Smallest heading</pre>
-      <p>Put a heading marker at the start of a line. The rest of that line becomes the heading.</p>
+      <p>Put the heading marker at the start of a line.</p>
 
       <h3>Paragraphs</h3>
       <pre>#p. This is a paragraph. #p#</pre>
-      <p>Start a paragraph with <code>#p.</code> and close it with <code>#p#</code>. Paragraphs can continue across lines until the closing marker.</p>
+      <p>Start with <code>#p.</code> and close with <code>#p#</code>. Paragraphs can contain italic text, bold text, and math:</p>
+      <pre>#p. The answer is #m# x+y #m#. #p#</pre>
 
-      <h3>Italic and bold text</h3>
-      <pre>#i. This text is italic. #i#
-#b. This text is bold. #b#</pre>
-      <p>Put the opening and closing markers around the text you want to style.</p>
+      <h3>Italic and bold</h3>
+      <p>Put italic or bold markers inside a paragraph or heading. Keep the paragraph or heading markers around the formatted text.</p>
+      <pre>#p. This has #i. italic text #i# and #b. bold text #b#. #p#
+
+#. A heading with #i. italic text #i# inside it</pre>
+
+      <h3>Variables and math</h3>
+      <p>Make a variable by giving it a name and a number. Use <code>#m#</code> markers around a calculation to show its answer.</p>
+      <pre>#var. x 10 #var#
+#var. y 20 #var#
+
+#p. x plus y is #m# x+y #m#. #p#</pre>
+      <p>That example displays <code>30</code>. Use <code>+</code> to add, <code>-</code> to subtract, <code>*</code> to multiply, and <code>/</code> to divide. Parentheses work too, for example <code>#m# (x+y)*2 #m#</code>.</p>
 
       <h3>Colors</h3>
       <pre>#.lightblue.#/background
-#.darkblue.#/text</pre>
-      <p>Use a color name, like <code>lightblue</code>, or a hex color, like <code>#.000000.#/text</code>. The background marker changes the page background; the text marker changes the text color.</p>
+#.#000000.#/text</pre>
+      <p>Use a color name or a hex color. The first marker changes the background; the second changes text color.</p>
 
       <h3>Launch your site</h3>
       <ol>
         <li>Open <code>coding.code/launch</code>.</li>
-        <li>Enter a site name and an unused address ending in <code>.int</code>.</li>
+        <li>Enter a name and an unused address ending in <code>.int</code>.</li>
         <li>Write your code and press <strong>Preview</strong>.</li>
-        <li>Press <strong>Launch website</strong>. Open the new address in the address bar or directory.</li>
+        <li>Press <strong>Launch website</strong>, then open its address in the bar or directory.</li>
       </ol>
       <button class="goBuilder">Go to the editor</button>
     </section>
@@ -142,42 +183,152 @@ Welcome to my site!
 
     <section id="notFoundPage" class="hidden">
       <h2>That site wasn’t found</h2>
-      <p>Check the address, or make a site at <a href="coding.code/launch" data-go="coding.code/launch">coding.code/launch</a>.</p>
+      <p>Check the address, or make a site at
+        <a href="coding.code/launch" data-go="coding.code/launch">coding.code/launch</a>.
+      </p>
     </section>
   </main>
 
   <script>
     const $ = selector => document.querySelector(selector);
-    const STORAGE_KEY = "little-web-sites-v2";
-    const TABS_KEY = "little-web-tabs-v2";
+    const STORAGE_KEY = "little-web-sites-v3";
+    const TABS_KEY = "little-web-tabs-v3";
 
-    let tabs = JSON.parse(localStorage.getItem(TABS_KEY) || "null") || [
-      { history: ["coding.code/launch"], position: 0 }
-    ];
+    let tabs;
+    try {
+      tabs = JSON.parse(localStorage.getItem(TABS_KEY));
+    } catch {
+      tabs = null;
+    }
+
+    if (!Array.isArray(tabs) || tabs.length === 0) {
+      tabs = [{ history: ["coding.code/launch"], position: 0 }];
+    }
+
     let activeTab = 0;
 
     function escapeHTML(text) {
       return text.replace(/[&<>"']/g, char => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;",
-        '"': "&quot;", "'": "&#39;"
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
       })[char]);
     }
 
     function getSites() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
-      catch { return []; }
+      try {
+        const sites = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        return Array.isArray(sites) ? sites : [];
+      } catch {
+        return [];
+      }
     }
 
-    // Only accept ordinary CSS color names or 3/6-digit hex colors.
     function safeColor(value) {
       const color = value.trim();
+
       if (/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(color)) return color;
       if (/^[a-z]{3,20}$/i.test(color)) return color;
+
       return null;
     }
 
-    function formatInline(text) {
+    /*
+      This small calculator supports:
+      numbers, variable names, parentheses, +, -, *, and /.
+      It parses the math itself rather than running it as JavaScript.
+    */
+    function calculate(expression, variables) {
+      const tokens = [];
+      const tokenPattern = /\s*(\d+(?:\.\d+)?|[A-Za-z_][A-Za-z0-9_]*|[()+\-*/])\s*/gy;
+      let position = 0;
+
+      while (position < expression.length) {
+        tokenPattern.lastIndex = position;
+        const match = tokenPattern.exec(expression);
+        if (!match) throw new Error("Invalid math");
+        tokens.push(match[1]);
+        position = tokenPattern.lastIndex;
+      }
+
+      let index = 0;
+
+      function parseExpression() {
+        let value = parseTerm();
+
+        while (tokens[index] === "+" || tokens[index] === "-") {
+          const operator = tokens[index++];
+          const right = parseTerm();
+          value = operator === "+" ? value + right : value - right;
+        }
+
+        return value;
+      }
+
+      function parseTerm() {
+        let value = parseFactor();
+
+        while (tokens[index] === "*" || tokens[index] === "/") {
+          const operator = tokens[index++];
+          const right = parseFactor();
+
+          if (operator === "/" && right === 0) {
+            throw new Error("Cannot divide by zero");
+          }
+
+          value = operator === "*" ? value * right : value / right;
+        }
+
+        return value;
+      }
+
+      function parseFactor() {
+        const token = tokens[index++];
+
+        if (token === "-") return -parseFactor();
+        if (token === "+") return parseFactor();
+
+        if (token === "(") {
+          const value = parseExpression();
+          if (tokens[index++] !== ")") throw new Error("Missing parenthesis");
+          return value;
+        }
+
+        if (token && /^\d/.test(token)) {
+          return Number(token);
+        }
+
+        if (token && /^[A-Za-z_]/.test(token)) {
+          if (!Object.prototype.hasOwnProperty.call(variables, token)) {
+            throw new Error("Unknown variable");
+          }
+          return variables[token];
+        }
+
+        throw new Error("Invalid math");
+      }
+
+      const result = parseExpression();
+      if (index !== tokens.length || !Number.isFinite(result)) {
+        throw new Error("Invalid math");
+      }
+
+      return Number(result.toFixed(8)).toString();
+    }
+
+    function formatInline(text, variables) {
       let safe = escapeHTML(text);
+
+      safe = safe.replace(/#m#\s*([\s\S]*?)\s*#m#/g, (whole, expression) => {
+        try {
+          return escapeHTML(calculate(expression, variables));
+        } catch {
+          return '<span title="Check the variable name and math symbols">[math error]</span>';
+        }
+      });
+
       safe = safe.replace(/#i\.\s*([\s\S]*?)\s*#i#/g, "<em>$1</em>");
       safe = safe.replace(/#b\.\s*([\s\S]*?)\s*#b#/g, "<strong>$1</strong>");
       return safe.replace(/\n/g, "<br>");
@@ -187,7 +338,8 @@ Welcome to my site!
       let background = "#ffffff";
       let textColor = "#202433";
 
-      source = source.replace(/#\.([a-z]+|#[0-9a-f]{3}(?:[0-9a-f]{3})?)\.#\/(background|text)/gi,
+      source = source.replace(
+        /#\.([a-z]+|#[0-9a-f]{3}(?:[0-9a-f]{3})?)\.#\/(background|text)/gi,
         (whole, value, target) => {
           const color = safeColor(value);
           if (color) {
@@ -195,7 +347,17 @@ Welcome to my site!
             else textColor = color;
           }
           return "";
-        });
+        }
+      );
+
+      const variables = Object.create(null);
+      const variablePattern =
+        /#var\.\s*([A-Za-z_][A-Za-z0-9_]*)\s+(-?(?:\d+(?:\.\d*)?|\.\d+))\s*#var#/g;
+
+      source = source.replace(variablePattern, (whole, name, value) => {
+        variables[name] = Number(value);
+        return "";
+      });
 
       const output = [];
       const lines = source.split(/\r?\n/);
@@ -203,30 +365,33 @@ Welcome to my site!
 
       function closeParagraph() {
         if (paragraph !== null) {
-          output.push("<p>" + formatInline(paragraph.trim()) + "</p>");
+          output.push("<p>" + formatInline(paragraph.trim(), variables) + "</p>");
           paragraph = null;
         }
       }
 
       for (const line of lines) {
-        const start = line.indexOf("#p.");
-        if (paragraph === null && start !== -1) {
-          const afterStart = line.slice(start + 3);
-          const end = afterStart.indexOf("#p#");
-          if (end !== -1) {
-            closeParagraph();
-            output.push("<p>" + formatInline(afterStart.slice(0, end).trim()) + "</p>");
-          } else {
-            paragraph = afterStart;
-          }
-          continue;
-        }
+        if (paragraph === null) {
+          const start = line.indexOf("#p.");
 
-        if (paragraph !== null) {
+          if (start !== -1) {
+            const afterStart = line.slice(start + 3);
+            const end = afterStart.indexOf("#p#");
+
+            if (end !== -1) {
+              closeParagraph();
+              output.push("<p>" + formatInline(afterStart.slice(0, end).trim(), variables) + "</p>");
+            } else {
+              paragraph = afterStart;
+            }
+            continue;
+          }
+        } else {
           const end = line.indexOf("#p#");
+
           if (end !== -1) {
             paragraph += "\n" + line.slice(0, end);
-            output.push("<p>" + formatInline(paragraph.trim()) + "</p>");
+            output.push("<p>" + formatInline(paragraph.trim(), variables) + "</p>");
             paragraph = null;
           } else {
             paragraph += "\n" + line;
@@ -235,20 +400,18 @@ Welcome to my site!
         }
 
         const heading = line.match(/^\s*(#\.\.\.|#\.\.|#\.)\s*(.*)$/);
+
         if (heading) {
           const level = heading[1] === "#." ? 1 : heading[1] === "#.." ? 2 : 3;
-          output.push(`<h${level}>${formatInline(heading[2])}</h${level}>`);
+          output.push(`<h${level}>${formatInline(heading[2], variables)}</h${level}>`);
         } else if (line.trim()) {
-          output.push("<div>" + formatInline(line) + "</div>");
+          output.push("<div>" + formatInline(line, variables) + "</div>");
         }
       }
 
       closeParagraph();
-      return {
-        html: output.join("\n"),
-        background,
-        textColor
-      };
+
+      return { html: output.join("\n"), background, textColor };
     }
 
     function showPreview() {
@@ -291,7 +454,6 @@ Welcome to my site!
         item.className = "tab" + (index === activeTab ? " active" : "");
         item.onclick = () => {
           activeTab = index;
-          showAddress();
           navigate(currentAddress(), false);
         };
 
@@ -304,6 +466,7 @@ Welcome to my site!
         close.title = "Close tab";
         close.onclick = event => {
           event.stopPropagation();
+
           if (tabs.length === 1) {
             tabs[0] = { history: ["coding.code/launch"], position: 0 };
             activeTab = 0;
@@ -312,6 +475,7 @@ Welcome to my site!
             if (activeTab >= tabs.length) activeTab = tabs.length - 1;
             else if (index < activeTab) activeTab--;
           }
+
           saveTabs();
           navigate(currentAddress(), false);
         };
@@ -330,14 +494,20 @@ Welcome to my site!
     function navigate(rawAddress, addHistory = true) {
       const destination = cleanAddress(rawAddress) || "coding.code/launch";
 
-      if (destination === "coding.code" ||
-          destination === "coding.code/launch" ||
-          destination === "coding.code/launch/") {
+      if (
+        destination === "coding.code" ||
+        destination === "coding.code/launch" ||
+        destination === "coding.code/launch/"
+      ) {
         showPage("builderPage");
-      } else if (destination === "coding.code/learn" || destination === "coding.code/learn/") {
+      } else if (
+        destination === "coding.code/learn" ||
+        destination === "coding.code/learn/"
+      ) {
         showPage("tutorialPage");
       } else {
         const site = getSites().find(item => item.address === destination);
+
         if (site) {
           const rendered = renderCode(site.code);
           $("#siteHeading").textContent = site.name;
@@ -357,6 +527,7 @@ Welcome to my site!
         tab.position++;
         saveTabs();
       }
+
       showAddress();
     }
 
@@ -376,6 +547,7 @@ Welcome to my site!
 
         const title = document.createElement("h3");
         title.textContent = site.name;
+
         const url = document.createElement("p");
         url.className = "muted";
         url.textContent = site.address;
@@ -389,9 +561,10 @@ Welcome to my site!
         remove.className = "secondary";
         remove.style.marginLeft = "6px";
         remove.onclick = () => {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(
-            getSites().filter(item => item.address !== site.address)
-          ));
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify(getSites().filter(item => item.address !== site.address))
+          );
           showDirectory();
         };
 
@@ -412,6 +585,7 @@ Welcome to my site!
         $("#siteName").focus();
         return;
       }
+
       if (!slug) {
         alert("Choose a valid address, such as my-site.int.");
         $("#siteAddress").focus();
@@ -419,7 +593,12 @@ Welcome to my site!
       }
 
       const siteAddress = slug + ".int";
-      const reserved = ["coding.code", "coding.code/launch", "coding.code/learn"];
+      const reserved = [
+        "coding.code",
+        "coding.code/launch",
+        "coding.code/learn"
+      ];
+
       if (reserved.includes(siteAddress)) {
         alert("That address is reserved for the coding platform.");
         return;
@@ -427,7 +606,11 @@ Welcome to my site!
 
       const sites = getSites();
       const existing = sites.findIndex(site => site.address === siteAddress);
-      const site = { name, address: siteAddress, code: $("#siteCode").value };
+      const site = {
+        name,
+        address: siteAddress,
+        code: $("#siteCode").value
+      };
 
       if (existing >= 0) sites[existing] = site;
       else sites.unshift(site);
@@ -441,11 +624,16 @@ Welcome to my site!
     $("#newButton").onclick = () => {
       $("#siteName").value = "";
       $("#siteAddress").value = "";
-      $("#siteCode").value = "#. My new site\n\n#p. Write a paragraph here. #p#";
+      $("#siteCode").value =
+        "#. My new site\n\n" +
+        "#var. x 10 #var#\n" +
+        "#var. y 20 #var#\n\n" +
+        "#p. The answer is #m# x+y #m#. #p#";
       showPreview();
     };
 
     $("#goButton").onclick = () => navigate($("#address").value);
+
     $("#address").addEventListener("keydown", event => {
       if (event.key === "Enter") navigate($("#address").value);
     });
@@ -475,11 +663,15 @@ Welcome to my site!
 
     document.addEventListener("click", event => {
       const link = event.target.closest("[data-go]");
+
       if (link) {
         event.preventDefault();
         navigate(link.dataset.go);
       }
-      if (event.target.closest(".goBuilder")) navigate("coding.code/launch");
+
+      if (event.target.closest(".goBuilder")) {
+        navigate("coding.code/launch");
+      }
     });
 
     showDirectory();
