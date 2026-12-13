@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Little Web</title>
+  <style>
+    :root { font-family: system-ui, sans-serif; color: #202433; background: #f3f5fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 5%; background: white; border-bottom: 1px solid #e1e5ee;
+    }
+    h1 { margin: 0; font-size: 1.4rem; }
+    main { width: min(1100px, 92%); margin: 28px auto; }
+    .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    section, .card {
+      padding: 20px; background: white; border: 1px solid #e1e5ee;
+      border-radius: 12px;
+    }
+    label { display: block; margin: 12px 0 6px; font-weight: 650; }
+    input, textarea {
+      width: 100%; padding: 11px; border: 1px solid #cbd2df;
+      border-radius: 8px; font: inherit;
+    }
+    textarea { min-height: 270px; resize: vertical; font-family: ui-monospace, monospace; }
+    button {
+      margin: 10px 6px 0 0; padding: 10px 15px; border: 0;
+      border-radius: 8px; background: #4758d6; color: white;
+      font: inherit; font-weight: 650; cursor: pointer;
+    }
+    button.secondary { background: #e9ecf5; color: #202433; }
+    #preview {
+      min-height: 320px; padding: 20px; background: white;
+      border: 1px solid #e1e5ee; border-radius: 10px; overflow-wrap: anywhere;
+    }
+    #directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .card h3 { margin: 0 0 6px; }
+    .muted { color: #667085; }
+    @media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🌱 Little Web</h1>
+    <span class="muted">Make a tiny website. Share a big idea.</span>
+  </header>
+
+  <main>
+    <div class="layout">
+      <section>
+        <h2>Make your website</h2>
+        <label for="siteName">Website name</label>
+        <input id="siteName" maxlength="50" placeholder="My cool site">
+
+        <label for="siteCode">Your easy code</label>
+        <textarea id="siteCode" spellcheck="false"># Hello, world!
+This is my first website.
+
+## About me
+I made this with Little Web!
+
+[Visit Example](https://example.com)</textarea>
+
+        <p class="muted">Use # for a big title, ## for a smaller title, blank lines for paragraphs, and [words](https://example.com) for links.</p>
+        <button id="previewButton">Preview</button>
+        <button id="saveButton">Save to directory</button>
+        <button class="secondary" id="newButton">New site</button>
+      </section>
+
+      <section>
+        <h2>Preview</h2>
+        <div id="preview" aria-live="polite"></div>
+      </section>
+    </div>
+
+    <section style="margin-top: 20px">
+      <h2>Explore websites on this browser</h2>
+      <p class="muted">Sites saved here appear in this directory. They aren’t online or shared with other people yet.</p>
+      <div id="directory"></div>
+    </section>
+  </main>
+
+  <script>
+    const nameInput = document.querySelector("#siteName");
+    const codeInput = document.querySelector("#siteCode");
+    const preview = document.querySelector("#preview");
+    const directory = document.querySelector("#directory");
+    const STORAGE_KEY = "little-web-sites";
+
+    // Convert the tiny markup into HTML. Escape text first so code is not treated as HTML.
+    function escapeHTML(text) {
+      return text.replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;",
+        '"': "&quot;", "'": "&#39;"
+      })[char]);
+    }
+
+    function renderCode(source) {
+      return source.split(/\n{2,}/).map(block => {
+        const text = escapeHTML(block.trim());
+        if (!text) return "";
+
+        if (text.startsWith("## ")) return `<h2>${text.slice(3)}</h2>`;
+        if (text.startsWith("# ")) return `<h1>${text.slice(2)}</h1>`;
+
+        const linked = text.replace(
+          /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
+          '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+        );
+        return `<p>${linked.replace(/\n/g, "<br>")}</p>`;
+      }).join("");
+    }
+
+    function getSites() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
+      catch { return []; }
+    }
+
+    function showPreview() {
+      preview.innerHTML = renderCode(codeInput.value);
+    }
+
+    function showDirectory() {
+      const sites = getSites();
+      directory.replaceChildren();
+
+      if (sites.length === 0) {
+        directory.innerHTML = '<p class="muted">No saved sites yet. Make one above!</p>';
+        return;
+      }
+
+      sites.forEach((site, index) => {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const title = document.createElement("h3");
+        title.textContent = site.name;
+        const description = document.createElement("p");
+        description.className = "muted";
+        description.textContent = site.code.split("\n")[0].replace(/^#\\s*/, "").slice(0, 100);
+
+        const open = document.createElement("button");
+        open.textContent = "Open";
+        open.onclick = () => {
+          nameInput.value = site.name;
+          codeInput.value = site.code;
+          showPreview();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        };
+
+        const remove = document.createElement("button");
+        remove.textContent = "Delete";
+        remove.className = "secondary";
+        remove.onclick = () => {
+          const updated = getSites();
+          updated.splice(index, 1);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+          showDirectory();
+        };
+
+        card.append(title, description, open, remove);
+        directory.append(card);
+      });
+    }
+
+    document.querySelector("#previewButton").onclick = showPreview;
+    document.querySelector("#saveButton").onclick = () => {
+      const name = nameInput.value.trim();
+      if (!name) {
+        alert("Give your website a name first.");
+        nameInput.focus();
+        return;
+      }
+
+      const sites = getSites();
+      const existing = sites.findIndex(site => site.name.toLowerCase() === name.toLowerCase());
+      const site = { name, code: codeInput.value };
+
+      if (existing >= 0) sites[existing] = site;
+      else sites.unshift(site);
+
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sites));
+      showDirectory();
+      alert("Saved in this browser!");
+    };
+
+    document.querySelector("#newButton").onclick = () => {
+      nameInput.value = "";
+      codeInput.value = "# My new website!\n\nWrite something here.";
+      showPreview();
+    };
+
+    showPreview();
+    showDirectory();
+  </script>
+</body>
+</html>
