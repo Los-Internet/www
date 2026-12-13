@@ -13,40 +13,21 @@
     .topline { justify-content: space-between; margin-bottom: 12px; }
     h1 { margin: 0; font-size: 1.4rem; }
     .tabs { overflow-x: auto; }
-    .tab {
-      display: flex; align-items: center; gap: 8px; padding: 8px 12px;
-      background: #eef0f7; border-radius: 8px 8px 0 0; cursor: pointer;
-      white-space: nowrap;
-    }
+    .tab { display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: #eef0f7; border-radius: 8px 8px 0 0; cursor: pointer; white-space: nowrap; }
     .tab.active { background: #f3f5fa; }
-    .close-tab { border: 0; background: transparent; cursor: pointer; font-size: 1rem; }
+    .close-tab { border: 0; background: transparent; color: #202433; cursor: pointer; font-size: 1rem; padding: 0 3px; }
     .browserbar { margin-top: 8px; }
-    .browserbar input {
-      flex: 1; min-width: 80px; padding: 10px; border: 1px solid #cbd2df;
-      border-radius: 8px; font: inherit;
-    }
+    .browserbar input, input, textarea { padding: 10px; border: 1px solid #cbd2df; border-radius: 8px; font: inherit; }
+    .browserbar input { flex: 1; min-width: 80px; }
     main { width: min(1100px, 92%); margin: 24px auto; }
     .layout { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    section, .card {
-      padding: 20px; background: white; border: 1px solid #e1e5ee;
-      border-radius: 12px;
-    }
+    section, .card { padding: 20px; background: white; border: 1px solid #e1e5ee; border-radius: 12px; }
     label { display: block; margin: 12px 0 6px; font-weight: 650; }
-    input, textarea {
-      width: 100%; padding: 11px; border: 1px solid #cbd2df;
-      border-radius: 8px; font: inherit;
-    }
-    textarea { min-height: 230px; resize: vertical; font-family: ui-monospace, monospace; }
-    button {
-      padding: 9px 13px; border: 0; border-radius: 8px;
-      background: #4758d6; color: white; font: inherit;
-      font-weight: 650; cursor: pointer;
-    }
+    input, textarea { width: 100%; }
+    textarea { min-height: 300px; resize: vertical; font-family: ui-monospace, monospace; line-height: 1.55; }
+    button { padding: 9px 13px; border: 0; border-radius: 8px; background: #4758d6; color: white; font: inherit; font-weight: 650; cursor: pointer; }
     button.secondary { background: #e9ecf5; color: #202433; }
-    .preview {
-      min-height: 220px; padding: 18px; background: white;
-      border: 1px solid #e1e5ee; border-radius: 10px; overflow-wrap: anywhere;
-    }
+    .preview { min-height: 260px; padding: 20px; border: 1px solid #e1e5ee; border-radius: 10px; overflow-wrap: anywhere; }
     #directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .card h3 { margin: 0 0 6px; }
     .muted { color: #667085; }
@@ -54,7 +35,7 @@
     .lesson { max-width: 800px; margin: auto; line-height: 1.65; }
     code, pre { background: #f0f2f7; border-radius: 5px; }
     code { padding: 2px 5px; }
-    pre { padding: 14px; overflow-x: auto; }
+    pre { padding: 14px; overflow-x: auto; white-space: pre-wrap; }
     @media (max-width: 700px) { .layout { grid-template-columns: 1fr; } }
   </style>
 </head>
@@ -68,7 +49,7 @@
     <div class="browserbar">
       <button class="secondary" id="backButton" title="Back">←</button>
       <button class="secondary" id="forwardButton" title="Forward">→</button>
-      <input id="address" aria-label="Website address" value="coding.code">
+      <input id="address" aria-label="Website address" value="coding.code/launch">
       <button id="goButton">Go</button>
       <button class="secondary" id="newTabButton">＋ Tab</button>
     </div>
@@ -78,25 +59,33 @@
     <div id="builderPage">
       <div class="layout">
         <section>
-          <h2>Make your website</h2>
-          <p class="muted">Your website address will end in <code>.int</code>.</p>
+          <h2>Coding.code — Launch</h2>
+          <p class="muted">Write your page using the mini-language, choose its address, preview it, then launch it.</p>
+
           <label for="siteName">Website name</label>
-          <input id="siteName" maxlength="50" placeholder="My cool site">
+          <input id="siteName" maxlength="50" placeholder="My Cool Site">
 
-          <label for="siteCode">Your easy code</label>
-          <textarea id="siteCode" spellcheck="false"># Hello, world!
-This is my first website.
+          <label for="siteAddress">Choose its address</label>
+          <input id="siteAddress" maxlength="40" placeholder="my-cool-site.int">
+          <p class="muted">The address must end in <code>.int</code>. Reserved coding platform addresses can’t be used.</p>
 
-## About me
-I made this with The Internet!
+          <label for="siteCode">Website code</label>
+          <textarea id="siteCode" spellcheck="false">#.
+Welcome to my site!
+#..
 
-[Visit Example](https://example.com)</textarea>
+#p. This is my first paragraph. #p#
 
-          <p class="muted">Use <code>#</code> for a big title, <code>##</code> for a smaller title, blank lines for paragraphs, and <code>[words](https://example.com)</code> for links.</p>
+#i. This is italic text. #i#
+#b. This is bold text. #b#
+
+#.lightblue.#/background
+#. #/text</textarea>
+
+          <p><a href="coding.code/learn" data-go="coding.code/learn">Open the coding tutorial →</a></p>
           <button id="previewButton">Preview</button>
-          <button id="saveButton">Publish as .int</button>
+          <button id="launchButton">Launch website</button>
           <button class="secondary" id="newButton">New site</button>
-          <p><a href="coding.code/learn" data-go="coding.code/learn">Learn the coding language →</a></p>
         </section>
 
         <section>
@@ -107,40 +96,43 @@ I made this with The Internet!
 
       <section style="margin-top:18px">
         <h2>Explore websites</h2>
-        <p class="muted">Saved websites appear here. In this demo, they’re stored in this browser only.</p>
+        <p class="muted">Your launched sites appear here. This demo saves them in this browser only.</p>
         <div id="directory"></div>
       </section>
     </div>
 
     <section id="tutorialPage" class="lesson hidden">
       <h2>Coding.code — Learn</h2>
-      <p>Make a page by typing simple text and a few special symbols in the website editor at <code>coding.code</code>.</p>
+      <p>Type these special markers into the editor at <code>coding.code/launch</code>. The markers tell the page how to style your text.</p>
 
-      <h3>1. Add a large title</h3>
-      <p>Put one <code>#</code> and a space at the start of a line:</p>
-      <pre># My Amazing Site</pre>
-      <p>Use two hashes for a smaller heading:</p>
-      <pre>## About Me</pre>
+      <h3>Headings</h3>
+      <pre>#. Biggest heading
+#.. Second-biggest heading
+#... Smallest heading</pre>
+      <p>Put a heading marker at the start of a line. The rest of that line becomes the heading.</p>
 
-      <h3>2. Write paragraphs</h3>
-      <p>Write ordinary text for a paragraph. Leave a blank line between paragraphs:</p>
-      <pre>This is the first paragraph.
+      <h3>Paragraphs</h3>
+      <pre>#p. This is a paragraph. #p#</pre>
+      <p>Start a paragraph with <code>#p.</code> and close it with <code>#p#</code>. Paragraphs can continue across lines until the closing marker.</p>
 
-This is another paragraph.</pre>
+      <h3>Italic and bold text</h3>
+      <pre>#i. This text is italic. #i#
+#b. This text is bold. #b#</pre>
+      <p>Put the opening and closing markers around the text you want to style.</p>
 
-      <h3>3. Add a link</h3>
-      <p>Put the link text in square brackets, followed by the web address in parentheses:</p>
-      <pre>[Visit Example](https://example.com)</pre>
+      <h3>Colors</h3>
+      <pre>#.lightblue.#/background
+#.darkblue.#/text</pre>
+      <p>Use a color name, like <code>lightblue</code>, or a hex color, like <code>#.000000.#/text</code>. The background marker changes the page background; the text marker changes the text color.</p>
 
-      <h3>4. Preview and publish</h3>
+      <h3>Launch your site</h3>
       <ol>
-        <li>Go to <code>coding.code</code> using the address bar.</li>
-        <li>Enter a website name and write your page code.</li>
-        <li>Press <strong>Preview</strong> to check it.</li>
-        <li>Press <strong>Publish as .int</strong>. Your site will get an address like <code>my-amazing-site.int</code>.</li>
-        <li>Enter that address in the bar to open it in a tab.</li>
+        <li>Open <code>coding.code/launch</code>.</li>
+        <li>Enter a site name and an unused address ending in <code>.int</code>.</li>
+        <li>Write your code and press <strong>Preview</strong>.</li>
+        <li>Press <strong>Launch website</strong>. Open the new address in the address bar or directory.</li>
       </ol>
-      <p><button class="goBuilder">Go to coding.code</button></p>
+      <button class="goBuilder">Go to the editor</button>
     </section>
 
     <section id="sitePage" class="hidden">
@@ -150,22 +142,17 @@ This is another paragraph.</pre>
 
     <section id="notFoundPage" class="hidden">
       <h2>That site wasn’t found</h2>
-      <p>Check the address, or make a site at <a href="coding.code" data-go="coding.code">coding.code</a>.</p>
+      <p>Check the address, or make a site at <a href="coding.code/launch" data-go="coding.code/launch">coding.code/launch</a>.</p>
     </section>
   </main>
 
   <script>
     const $ = selector => document.querySelector(selector);
-    const nameInput = $("#siteName");
-    const codeInput = $("#siteCode");
-    const preview = $("#preview");
-    const directory = $("#directory");
-    const address = $("#address");
-    const STORAGE_KEY = "little-web-sites";
-    const TABS_KEY = "little-web-tabs";
+    const STORAGE_KEY = "little-web-sites-v2";
+    const TABS_KEY = "little-web-tabs-v2";
 
     let tabs = JSON.parse(localStorage.getItem(TABS_KEY) || "null") || [
-      { history: ["coding.code"], position: 0 }
+      { history: ["coding.code/launch"], position: 0 }
     ];
     let activeTab = 0;
 
@@ -176,23 +163,106 @@ This is another paragraph.</pre>
       })[char]);
     }
 
-    function renderCode(source) {
-      return source.split(/\n{2,}/).map(block => {
-        const text = escapeHTML(block.trim());
-        if (!text) return "";
-        if (text.startsWith("## ")) return `<h2>${text.slice(3)}</h2>`;
-        if (text.startsWith("# ")) return `<h1>${text.slice(2)}</h1>`;
-        const linked = text.replace(
-          /\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g,
-          '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
-        );
-        return `<p>${linked.replace(/\n/g, "<br>")}</p>`;
-      }).join("");
-    }
-
     function getSites() {
       try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; }
       catch { return []; }
+    }
+
+    // Only accept ordinary CSS color names or 3/6-digit hex colors.
+    function safeColor(value) {
+      const color = value.trim();
+      if (/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(color)) return color;
+      if (/^[a-z]{3,20}$/i.test(color)) return color;
+      return null;
+    }
+
+    function formatInline(text) {
+      let safe = escapeHTML(text);
+      safe = safe.replace(/#i\.\s*([\s\S]*?)\s*#i#/g, "<em>$1</em>");
+      safe = safe.replace(/#b\.\s*([\s\S]*?)\s*#b#/g, "<strong>$1</strong>");
+      return safe.replace(/\n/g, "<br>");
+    }
+
+    function renderCode(source) {
+      let background = "#ffffff";
+      let textColor = "#202433";
+
+      source = source.replace(/#\.([a-z]+|#[0-9a-f]{3}(?:[0-9a-f]{3})?)\.#\/(background|text)/gi,
+        (whole, value, target) => {
+          const color = safeColor(value);
+          if (color) {
+            if (target.toLowerCase() === "background") background = color;
+            else textColor = color;
+          }
+          return "";
+        });
+
+      const output = [];
+      const lines = source.split(/\r?\n/);
+      let paragraph = null;
+
+      function closeParagraph() {
+        if (paragraph !== null) {
+          output.push("<p>" + formatInline(paragraph.trim()) + "</p>");
+          paragraph = null;
+        }
+      }
+
+      for (const line of lines) {
+        const start = line.indexOf("#p.");
+        if (paragraph === null && start !== -1) {
+          const afterStart = line.slice(start + 3);
+          const end = afterStart.indexOf("#p#");
+          if (end !== -1) {
+            closeParagraph();
+            output.push("<p>" + formatInline(afterStart.slice(0, end).trim()) + "</p>");
+          } else {
+            paragraph = afterStart;
+          }
+          continue;
+        }
+
+        if (paragraph !== null) {
+          const end = line.indexOf("#p#");
+          if (end !== -1) {
+            paragraph += "\n" + line.slice(0, end);
+            output.push("<p>" + formatInline(paragraph.trim()) + "</p>");
+            paragraph = null;
+          } else {
+            paragraph += "\n" + line;
+          }
+          continue;
+        }
+
+        const heading = line.match(/^\s*(#\.\.\.|#\.\.|#\.)\s*(.*)$/);
+        if (heading) {
+          const level = heading[1] === "#." ? 1 : heading[1] === "#.." ? 2 : 3;
+          output.push(`<h${level}>${formatInline(heading[2])}</h${level}>`);
+        } else if (line.trim()) {
+          output.push("<div>" + formatInline(line) + "</div>");
+        }
+      }
+
+      closeParagraph();
+      return {
+        html: output.join("\n"),
+        background,
+        textColor
+      };
+    }
+
+    function showPreview() {
+      const rendered = renderCode($("#siteCode").value);
+      $("#preview").innerHTML = rendered.html;
+      $("#preview").style.backgroundColor = rendered.background;
+      $("#preview").style.color = rendered.textColor;
+    }
+
+    function slugify(value) {
+      return value.toLowerCase().trim()
+        .replace(/\.int$/i, "")
+        .replace(/[^a-z0-9-]+/g, "-")
+        .replace(/^-+|-+$/g, "");
     }
 
     function cleanAddress(value) {
@@ -207,15 +277,27 @@ This is another paragraph.</pre>
       localStorage.setItem(TABS_KEY, JSON.stringify(tabs));
     }
 
-    function renderTabs() {
-      $("#tabs").replaceChildren();
-      tabs.forEach((tab, index) => {
-        const label = document.createElement("div");
-        label.className = "tab" + (index === activeTab ? " active" : "");
-        label.onclick = () => { activeTab = index; showAddress(); navigate(currentAddress(), false); };
+    function showAddress() {
+      $("#address").value = currentAddress() || "coding.code/launch";
+      renderTabs();
+    }
 
-        const text = document.createElement("span");
-        text.textContent = tab.history[tab.position] || "New tab";
+    function renderTabs() {
+      const container = $("#tabs");
+      container.replaceChildren();
+
+      tabs.forEach((tab, index) => {
+        const item = document.createElement("div");
+        item.className = "tab" + (index === activeTab ? " active" : "");
+        item.onclick = () => {
+          activeTab = index;
+          showAddress();
+          navigate(currentAddress(), false);
+        };
+
+        const title = document.createElement("span");
+        title.textContent = tab.history[tab.position] || "New tab";
+
         const close = document.createElement("button");
         close.className = "close-tab";
         close.textContent = "×";
@@ -223,7 +305,7 @@ This is another paragraph.</pre>
         close.onclick = event => {
           event.stopPropagation();
           if (tabs.length === 1) {
-            tabs[0] = { history: ["coding.code"], position: 0 };
+            tabs[0] = { history: ["coding.code/launch"], position: 0 };
             activeTab = 0;
           } else {
             tabs.splice(index, 1);
@@ -231,37 +313,37 @@ This is another paragraph.</pre>
             else if (index < activeTab) activeTab--;
           }
           saveTabs();
-          showAddress();
           navigate(currentAddress(), false);
         };
-        label.append(text, close);
-        $("#tabs").append(label);
+
+        item.append(title, close);
+        container.append(item);
       });
     }
 
-    function showAddress() {
-      address.value = currentAddress() || "coding.code";
-      renderTabs();
-    }
-
     function showPage(id) {
-      ["builderPage", "tutorialPage", "sitePage", "notFoundPage"]
-        .forEach(page => $("#" + page).classList.toggle("hidden", page !== id));
+      ["builderPage", "tutorialPage", "sitePage", "notFoundPage"].forEach(page => {
+        $("#" + page).classList.toggle("hidden", page !== id);
+      });
     }
 
     function navigate(rawAddress, addHistory = true) {
-      let destination = cleanAddress(rawAddress);
-      if (!destination) destination = "coding.code";
+      const destination = cleanAddress(rawAddress) || "coding.code/launch";
 
-      if (destination === "coding.code/learn") {
-        showPage("tutorialPage");
-      } else if (destination === "coding.code" || destination === "coding.code/") {
+      if (destination === "coding.code" ||
+          destination === "coding.code/launch" ||
+          destination === "coding.code/launch/") {
         showPage("builderPage");
+      } else if (destination === "coding.code/learn" || destination === "coding.code/learn/") {
+        showPage("tutorialPage");
       } else {
         const site = getSites().find(item => item.address === destination);
         if (site) {
+          const rendered = renderCode(site.code);
           $("#siteHeading").textContent = site.name;
-          $("#siteContent").innerHTML = renderCode(site.code);
+          $("#siteContent").innerHTML = rendered.html;
+          $("#siteContent").style.backgroundColor = rendered.background;
+          $("#siteContent").style.color = rendered.textColor;
           showPage("sitePage");
         } else {
           showPage("notFoundPage");
@@ -279,90 +361,113 @@ This is another paragraph.</pre>
     }
 
     function showDirectory() {
-      const sites = getSites();
+      const directory = $("#directory");
       directory.replaceChildren();
+      const sites = getSites();
 
       if (!sites.length) {
-        directory.innerHTML = '<p class="muted">No websites published yet. Make one above!</p>';
+        directory.innerHTML = '<p class="muted">No launched websites yet. Make one above!</p>';
         return;
       }
 
       sites.forEach(site => {
         const card = document.createElement("article");
         card.className = "card";
+
         const title = document.createElement("h3");
         title.textContent = site.name;
         const url = document.createElement("p");
         url.className = "muted";
         url.textContent = site.address;
+
         const open = document.createElement("button");
         open.textContent = "Open";
         open.onclick = () => navigate(site.address);
-        card.append(title, url, open);
+
+        const remove = document.createElement("button");
+        remove.textContent = "Delete";
+        remove.className = "secondary";
+        remove.style.marginLeft = "6px";
+        remove.onclick = () => {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(
+            getSites().filter(item => item.address !== site.address)
+          ));
+          showDirectory();
+        };
+
+        card.append(title, url, open, remove);
         directory.append(card);
       });
     }
 
-    function showPreview() {
-      preview.innerHTML = renderCode(codeInput.value);
-    }
-
     $("#previewButton").onclick = showPreview;
-    $("#saveButton").onclick = () => {
-      const name = nameInput.value.trim();
+
+    $("#launchButton").onclick = () => {
+      const name = $("#siteName").value.trim();
+      const typedAddress = $("#siteAddress").value.trim();
+      const slug = slugify(typedAddress || name);
+
       if (!name) {
-        alert("Give your website a name first.");
-        nameInput.focus();
+        alert("Add a name for your website first.");
+        $("#siteName").focus();
+        return;
+      }
+      if (!slug) {
+        alert("Choose a valid address, such as my-site.int.");
+        $("#siteAddress").focus();
         return;
       }
 
-      const slug = name.toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-|-$/g, "") || "my-site";
-      const site = { name, address: slug + ".int", code: codeInput.value };
+      const siteAddress = slug + ".int";
+      const reserved = ["coding.code", "coding.code/launch", "coding.code/learn"];
+      if (reserved.includes(siteAddress)) {
+        alert("That address is reserved for the coding platform.");
+        return;
+      }
+
       const sites = getSites();
-      const existing = sites.findIndex(item => item.address === site.address);
+      const existing = sites.findIndex(site => site.address === siteAddress);
+      const site = { name, address: siteAddress, code: $("#siteCode").value };
 
       if (existing >= 0) sites[existing] = site;
       else sites.unshift(site);
 
       localStorage.setItem(STORAGE_KEY, JSON.stringify(sites));
       showDirectory();
-      alert("Published in this browser at " + site.address);
-      navigate(site.address);
+      alert("Launched in this browser at " + siteAddress);
+      navigate(siteAddress);
     };
 
     $("#newButton").onclick = () => {
-      nameInput.value = "";
-      codeInput.value = "# My new website!\n\nWrite something here.";
+      $("#siteName").value = "";
+      $("#siteAddress").value = "";
+      $("#siteCode").value = "#. My new site\n\n#p. Write a paragraph here. #p#";
       showPreview();
     };
 
-    $("#goButton").onclick = () => navigate(address.value);
-    address.addEventListener("keydown", event => {
-      if (event.key === "Enter") navigate(address.value);
+    $("#goButton").onclick = () => navigate($("#address").value);
+    $("#address").addEventListener("keydown", event => {
+      if (event.key === "Enter") navigate($("#address").value);
     });
 
     $("#newTabButton").onclick = () => {
-      tabs.push({ history: ["coding.code"], position: 0 });
+      tabs.push({ history: ["coding.code/launch"], position: 0 });
       activeTab = tabs.length - 1;
       saveTabs();
-      navigate("coding.code", false);
+      navigate(currentAddress(), false);
     };
 
     $("#backButton").onclick = () => {
-      const tab = tabs[activeTab];
-      if (tab.position > 0) {
-        tab.position--;
+      if (tabs[activeTab].position > 0) {
+        tabs[activeTab].position--;
         saveTabs();
         navigate(currentAddress(), false);
       }
     };
 
     $("#forwardButton").onclick = () => {
-      const tab = tabs[activeTab];
-      if (tab.position < tab.history.length - 1) {
-        tab.position++;
+      if (tabs[activeTab].position < tabs[activeTab].history.length - 1) {
+        tabs[activeTab].position++;
         saveTabs();
         navigate(currentAddress(), false);
       }
@@ -374,7 +479,7 @@ This is another paragraph.</pre>
         event.preventDefault();
         navigate(link.dataset.go);
       }
-      if (event.target.closest(".goBuilder")) navigate("coding.code");
+      if (event.target.closest(".goBuilder")) navigate("coding.code/launch");
     });
 
     showDirectory();
